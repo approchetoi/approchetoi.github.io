@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>LABIOLE Manon - site portfolio</title>
+
+  <!-- Typo : Archivo (à changer). Nécessite une connexion internet. 
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap" rel="stylesheet"> -->
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+
+  <header>
+    <div class="rangee">
+      <a class=" large nom" href="index.html">LABIOLE Manon / approche.toi</a>
+      <a href="https://www.instagram.com/approche.toi?avpt=MWxrN3Y2YnMwNXh5YQ==" target="_blank">IG</a>
+      <a href="#">Archive</a> <!-- complété qand github actf -->
+    </div>
+
+    <!-- Langues : pas encore actives -->
+    <div class="rangee">
+      <span class="large"></span>
+      <a href="#">EN</a>
+      <a class="actuel" href="#">FR</a>
+      <a href="#">ES</a>
+    </div>
+  </header>
+
+  <main>
+
+    
+
+    <!-- Projets -->
+    <input class="case" type="checkbox" id="menu-projets">
+    <label class="menu-bouton" for="menu-projets">Projets</label>
+    <div class="menu-contenu">
+
+      <!-- radio qaund plusieur choix non cumulable -->
+      <input class="case" type="radio" name="filtre" id="f-tout" checked>
+      <input class="case" type="radio" name="filtre" id="f-dessin">
+      <input class="case" type="radio" name="filtre" id="f-edition">
+      <input class="case" type="radio" name="filtre" id="f-affiche">
+      <input class="case" type="radio" name="filtre" id="f-objet">            
+      <!--<input class="case" type="radio" name="filtre" id="f-collaboration">-->
+      <!-- comment faire si je veux des possiblitées cumulable ?-->
+
+
+     
+      <div class="rangee filtres">
+        <label class="b-tout" for="f-tout">Tout</label>
+        <label class="b-dessin" for="f-dessin">Dessin de caractère</label>
+        <label class="b-edition" for="f-edition">Édition</label>
+        <label class="b-affiche" for="f-affiche">Affiche</label>
+        <label class="b-objet" for="f-objet">Objet</label>
+        <!--<label class="b-collaboration" for="f-collaboration">Collaboration</label>-->
+        <span class="large"></span>
+      </div>
+
+     
+      <div class="rangee colonnes">
+        <span class="c-id">ID</span>
+        <span class="c-nom">Nom</span>
+        <span class="c-technique">Technique</span>
+        <span class="c-pour">Pour qui</span>
+        <span class="c-date">Date</span>
+      </div>
+
+      <!-- CONTENU PROJET -->
+      <div class="liste">
+
+        <!-- PROJET 1-->
+        <div class="projet affiche collaboration">
+          <input class="case" type="checkbox" id="projet-1">
+          <label class="rangee projet-bouton" for="projet-1">
+            <span class="c-id">[A]-TTN</span>
+            <span class="c-nom">Tribute To Noise, Tribute To Hélène Marian</span>
+            <span class="c-technique">Pochoir</span>
+            <span class="c-pour">Projet scolaire</span>
+            <span class="c-date">2025</span>
+          </label>
+          <div class="detail">
+            <div class="images petite">
+              <img src="img/A_1.jpg" >
+              <img src="img/A_1_1.jpg" >
+              <img src="img/A_1_2.jpg" >
+              <img src="img/A_1_3.jpg" >
+            </div>
+            <div class="texte">
+              <p>Le projet « Tribute To Noise » rend hommage à la Biennale de design graphique 2025 de Chaumont. Il a été question de rendre compte d’une expérience vécue, individuelle, de l'exposition « FanArt », une exposition de « lettres et de bruits » d’Hélène Marian. Dans cette production et dans les productions d’Hélène Marian.</p> <!-- context de projet-->
+              <div class="texte">
+                <input class="case" type="checkbox" id="plus-1">
+                <label class="plus-bouton" for="plus-1">  </label>
+                <div class="plus-contenu">
+                  <p>Ce travaille collaboration avec @LucieCau, étape de travail, demande du projet, intentions,...</p>
+                  <input class="case" type="checkbox" id="plus-2">
+                  <label class="plus-bouton" for="plus-2">  </label>
+                  <div class="plus-contenu">
+                    <p>détail technique</p>
+                  </div>
+                </div>
+                  
+                </div>
+            </div>   
+             
+            
+          </div>
+        </div>
+
+      <!-- PROJET 2-->
+        <div class="projet objet">
+          <input class="case" type="checkbox" id="projet-2">
+          <label class="rangee projet-bouton" for="projet-2">
+            <span class="c-id">[O]-D</span>
+            <span class="c-nom">Désordre.net</span>
+            <span class="c-technique">Maquette, impression laser</span>
+            <span class="c-pour">Projet scolaire</span>
+            <span class="c-date">2025</span>
+          </label>
+          <div class="detail">
+            <div class="images grande">
+              <img src="img/O_1.jpg" >
+              <img src="img/O_1_1.jpg" >
+              <img src="img/O_1_2.jpg" >
+            </div>
+            <div class="texte">
+              <p>Désordre.net est un site qui remplit initialement une fonction de portfolio, celui de l’artiste photographe contemporain, Philippe De Jonckheere. Ce site labyrinthique peut être défini comme le journal de bord de son créateur. Un bric-à-brac de photos, textes, extraits vidéos, musicaux et jeux surréalistes.</p> <!-- context de projet-->
+              <div class="texte">
+              <input class="case" type="checkbox" id="plus-3">
+              <label class="plus-bouton" for="plus-3">  </label>
+                <div class="plus-contenu">
+                  <p>Inspiré du principe des dioramas, mon projet invite l’observateur à rentrer dans la matière du site désordre.net dans l’espace d’une boîte, référence directe à l’espace clos de la page web. L’observateur passe rapidement à l’état d’acteur. Il peut venir fouiller dans la matière pour venir [re]composer son expérience de lecture.</p>
+                  <input class="case" type="checkbox" id="plus-4">      
+                  <label class="plus-bouton" for="plus-4">  </label>
+                  <div class="plus-contenu">
+                    <p>détail technique</p>
+                  </div>
+                </div>
+              </div>
+           
+            </div>
+          </div>
+        </div>
+
+              <!-- PROJET 5-->
+        <div class="projet objet">
+          <input class="case" type="checkbox" id="projet-5">
+          <label class="rangee projet-bouton" for="projet-5">
+            <span class="c-id">[E]-PEF</span>
+            <span class="c-nom">Paysage en filigrane</span>
+            <span class="c-technique">Impression laser, couverture tissu brodé</span>
+            <span class="c-pour">Projet scolaire</span>
+            <span class="c-date">2025</span>
+          </label>
+          <div class="detail">
+            <div class="images">
+              <img src="img/X.jpg" >
+              <img src="img/X.jpg" >
+              <img src="img/X.jpg" >
+            </div>
+            <div class="texte">
+              <p>X</p> <!-- context de projet-->
+              <div class="texte">
+              <input class="case" type="checkbox" id="plus-5">
+              <label class="plus-bouton" for="plus-5">  </label>
+                <div class="plus-contenu">
+                  <p>X</p>
+                  <input class="case" type="checkbox" id="plus-6">      
+                  <label class="plus-bouton" for="plus-6">  </label>
+                    <div class="plus-contenu">
+                      <p>X</p>
+                    </div>
+                </div>
+              </div>
+           
+            </div>
+       
+            
+          </div>
+        </div>
+
+        <!-- PROJET 7-->
+        <div class="projet affiche">
+          <input class="case" type="checkbox" id="projet-7">
+          <label class="rangee projet-bouton" for="projet-7">
+            <span class="c-id">[A]-JPO</span>
+            <span class="c-nom">Journée Portes Ouverte 2026</span>
+            <span class="c-technique">Gravure laser sur pierre</span>
+            <span class="c-pour">Projet scolaire</span>
+            <span class="c-date">2026</span>
+          </label>
+          <div class="detail">
+            <div class="images">
+              <img src="img/X.jpg" >
+              <img src="img/X.jpg" >
+              <img src="img/X.jpg" >
+            </div>
+            <div class="texte">
+              <p>X</p> <!-- context de projet-->
+              <div class="texte">
+              <input class="case" type="checkbox" id="plus-13">
+              <label class="plus-bouton" for="plus-13">  </label>
+                <div class="plus-contenu">
+                  <p>X</p>
+                  <input class="case" type="checkbox" id="plus-14">      
+                  <label class="plus-bouton" for="plus-14">  </label>
+                    <div class="plus-contenu">
+                      <p>X</p>
+                    </div>
+                </div>
+              </div>
+           
+            </div>
+       
+            
+          </div>
+        </div>
+
+
+      <!-- PROJET 9-->
+        <div class="projet dessin">
+          
+          <input class="case" type="checkbox" id="projet-9">
+          <label class="rangee projet-bouton" for="projet-9">
+            <span class="c-id">[D]-S</span>
+            <span class="c-nom">Stroked</span>
+            <span class="c-technique">Codage</span>
+            <span class="c-pour">Projet scolaire</span>
+            <span class="c-date">2024</span>
+          </label>
+          <div class="detail">
+            <div class="images">
+              <img src="img/X.jpg" >
+              <img src="img/X.jpg" >
+              <img src="img/X.jpg" >
+            </div>
+            <div class="texte">
+              <p>X</p> <!-- context de projet-->
+              <div class="texte">
+              <input class="case" type="checkbox" id="plus-17">
+              <label class="plus-bouton" for="plus-17">  </label>
+                <div class="plus-contenu">
+                  <p>X</p>
+                  <input class="case" type="checkbox" id="plus-18">   
+                  <label class="plus-bouton" for="plus-18">  </label>   
+                  <div class="plus-contenu">
+                    <p>X</p>
+                  </div>
+                </div>
+              </div>
+           
+            </div>
+       
+            
+          </div>
+        </div>
+     
+
+      
+          
+      
+      </div>
+    </div>
+    <!-- info -->
+    <input class="case" type="checkbox" id="menu-infos">
+    <label class="menu-bouton" for="menu-infos">Infos</label>
+    <div class="menu-contenu">
+
+      <div class="rangee">
+        <div class="colonne">
+          <p><strong>À propos</strong></p>
+          <p> Blallalalablop bipppp truc ...</p>
+        </div>
+        <div class="colonne">
+          <p><strong>Parcours</strong></p>
+          <p>2023/2026 - DN MADe Graphisme, Image et Médiation, Ensemble Scolaire Saint-Étienne de Cahors</p>
+          <p>2026/ – DSAA Design Typographique, Écriture et Société, École Estienne, Paris</p>
+        </div>
+        <div class="colonne">
+          <p><strong>Contact</strong></p>
+          <p>approche.toi@gmail.com</p>
+          <p>Instagram: @approche.toi</p>
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="large">
+          <p><strong>Crédits</strong></p>
+          <p>Typographie, ... </p>
+        </div>
+      </div>
+
+    </div>
+    
+
+   
+    <div class="carrousel">
+      <!-- mettre à jour les img -->
+      <img style="animation-delay: 0s"  src="img/E_1.jpg">
+      <img style="animation-delay: 4s"  src="img/O_1.jpg">
+      <img style="animation-delay: 8s"  src="img/A_1.jpg">
+      <img style="animation-delay: 12s" src="img/T_2_1.jpg">
+      <img style="animation-delay: 16s" src="img/E_2.jpg">
+      <img style="animation-delay: 20s" src="img/E_3.png">
+      <img style="animation-delay: 24s" src="img/E_4_5.png">
+      <img style="animation-delay: 28s" src="img/T_4.jpg">
+      <img style="animation-delay: 32s" src="img/T_3_2.jpg">
+      <img style="animation-delay: 36s" src="img/A_2.jpg">
+      <img style="animation-delay: 40s" src="img/E_2_3.jpg">
+      <img style="animation-delay: 44s" src="img/O_1_1.jpg">
+      <img style="animation-delay: 48s" src="img/O_2.png">
+      <img style="animation-delay: 52s" src="img/E_4_2.png">
+      <img style="animation-delay: 56s" src="img/classeur-3.jpg">
+    </div>
+
+  </main>
+
+ 
+  <footer class="rangee pied">
+    <span>© 2026 LABIOLE Manon</span>
+    <a href="mailto: approche.toi@email.fr">@ approche.toi@gmail.com </a>
+    <span class="large"></span>
+    <a href="https://www.instagram.com/approche.toi?avpt=MWxrN3Y2YnMwNXh5YQ==" target="_blank">IG</a>
+    <a href="#">Archive</a>
+  </footer>
+
+</div>
+</body>
+</html>
