@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LABIOLE Manon - site portfolio</title>
 
  
@@ -32,29 +33,37 @@
 
     
 
-    <!-- Projets -->
+    <!-- MENUS : les deux cases cochables d'abord (elles restent cachées),
+         puis la rangée avec les deux boutons, puis le contenu de chaque menu -->
     <input class="case" type="checkbox" id="menu-projets">
-    <label class="menu-bouton" for="menu-projets">Projets</label>
-    <div class="menu-contenu">
+    <input class="case" type="checkbox" id="menu-infos">
 
-      <!-- radio qaund plusieur choix non cumulable -->
-      <input class="case" type="radio" name="filtre" id="f-tout" checked>
-      <input class="case" type="radio" name="filtre" id="f-dessin">
-      <input class="case" type="radio" name="filtre" id="f-edition">
-      <input class="case" type="radio" name="filtre" id="f-affiche">
-      <input class="case" type="radio" name="filtre" id="f-objet">            
-      <!--<input class="case" type="radio" name="filtre" id="f-collaboration">-->
-      <!-- comment faire si je veux des possiblitées cumulable ?-->
+    <div class="rangee menus">
+      <label class="menu-bouton b-projets" for="menu-projets">Projets</label>
+      <label class="menu-bouton b-infos" for="menu-infos">Infos</label>
+      <span class="large"></span>
+    </div>
 
+    <!-- Contenu de PROJETS -->
+    <div class="menu-contenu contenu-projets">
+
+      <!-- radio qaund plusieur choix non cumulable et chekbox quand cumulable-->
+      
+      <input class="case" type="checkbox" name="filtre" id="f-dessin">
+      <input class="case" type="checkbox" name="filtre" id="f-edition">
+      <input class="case" type="checkbox" name="filtre" id="f-affiche">
+      <input class="case" type="checkbox" name="filtre" id="f-objet">            
+      <input class="case" type="checkbox" name="filtre" id="f-identite">
+    
 
      
       <div class="rangee filtres">
-        <label class="b-tout" for="f-tout">Tout</label>
+        
         <label class="b-dessin" for="f-dessin">Dessin de caractère</label>
         <label class="b-edition" for="f-edition">Édition</label>
         <label class="b-affiche" for="f-affiche">Affiche</label>
         <label class="b-objet" for="f-objet">Objet</label>
-        <!--<label class="b-collaboration" for="f-collaboration">Collaboration</label>-->
+        <label class="b-identite" for="f-identite">Identité graphique</label>
         <span class="large"></span>
       </div>
 
@@ -67,11 +76,19 @@
         <span class="c-date">Date</span>
       </div>
 
+<!-- sous catégorie : manupulation, collaboration, matière, ... -->
+
+
+
+
+
+
+
       <!-- CONTENU PROJET -->
       <div class="liste">
 
         <!-- PROJET 1-->
-        <div class="projet affiche collaboration">
+        <div class="projet affiche">
           <input class="case" type="checkbox" id="projet-1">
           <label class="rangee projet-bouton" for="projet-1">
             <span class="c-id">[A]-TTN</span>
@@ -80,30 +97,35 @@
             <span class="c-pour">Projet scolaire</span>
             <span class="c-date">2025</span>
           </label>
-          <div class="detail">
-            <div class="images petite">
-              <img src="img/A_1.jpg" >
-              <img src="img/A_1_1.jpg" >
-              <img src="img/A_1_2.jpg" >
-              <img src="img/A_1_3.jpg" >
-            </div>
-            <div class="texte">
-              <p>Le projet « Tribute To Noise » rend hommage à la Biennale de design graphique 2025 de Chaumont. Il a été question de rendre compte d’une expérience vécue, individuelle, de l'exposition « FanArt », une exposition de « lettres et de bruits » d’Hélène Marian. Dans cette production et dans les productions d’Hélène Marian.</p> <!-- context de projet-->
+          <div class="detail">   <!-- régler cette fucking grille-->
+            
+             <div class="texte">    <!-- solution deux div pour les diff bloc d'info -->
+              <p>Une affiche qui rend hommage à l'exposition « FanArt » d'hélène Marian présenté à la Biennale de design graphique 2025 de la ville de Chaumont. Comment rendre compte d’une expérience vécue ? Comment rendre hommage sans plagier, sans dénaturer, le travail d'une autre ?</p> <!-- context de projet-->
               <div class="texte">
                 <input class="case" type="checkbox" id="plus-1">
                 <label class="plus-bouton" for="plus-1">  </label>
                 <div class="plus-contenu">
-                  <p>Ce travaille collaboration avec @LucieCau, étape de travail, demande du projet, intentions,...</p>
+                  <p>Comment retranscrire un geste qui se veut unique sur un support qui lui se veux reproductible ? Dans cette production et dans les productions d’Hélène Marian, le travail de composition entre typographie et support et choix chromatique est pensé de manière à venir capter l’observateur instantanément. En effet, la masse chromatique attire, les mots contextualisent et la composition traduit les intentions.</p>
                   <input class="case" type="checkbox" id="plus-2">
                   <label class="plus-bouton" for="plus-2">  </label>
                   <div class="plus-contenu">
-                    <p>détail technique</p>
+                    <p>Ce travail est réaliser en collaboration avec @lucieCau. Penser dans une perspective de « slow design », la matrice de cette affiche est un pochoir. Les supports d'impression sont des rebus de bache de sol. L'impression est elle réaliser à la bombe de peinture.</p>
                   </div>
                 </div>
                   
                 </div>
+
             </div>   
-             
+              <div class="bandeau">
+              <div class="images">
+              <img src="img/a_ttn/a_ttn1.jpg" >
+              <img src="img/a_ttn/a_ttn2.jpg" >
+              <img src="img/a_ttn/a_ttn3.jpg" >
+              <div class="image grande">
+                <img src="img/a_ttn/a_1_3.png"> <!-- à mettre sur toute la largeur  ?!! -->
+              </div>  
+             </div>
+            </div> 
             
           </div>
         </div>
@@ -119,10 +141,15 @@
             <span class="c-date">2025</span>
           </label>
           <div class="detail">
-            <div class="images grande">
-              <img src="img/O_1.jpg" >
-              <img src="img/O_1_1.jpg" >
-              <img src="img/O_1_2.jpg" >
+            <div class="bandeau">
+              <div class="images">
+              <img src="img/o_d/o_d1.jpg" >
+              <img src="img/o_d/o_d2.jpg" >
+              <img src="img/o_d/o_d3.jpg" >
+              <img src="img/o_d/o_d4.jpg" >
+
+              <video src="video/o_d/o_d.mp4" controls></video>
+            </div>
             </div>
             <div class="texte">
               <p>Désordre.net est un site qui remplit initialement une fonction de portfolio, celui de l’artiste photographe contemporain, Philippe De Jonckheere. Ce site labyrinthique peut être défini comme le journal de bord de son créateur. Un bric-à-brac de photos, textes, extraits vidéos, musicaux et jeux surréalistes.</p> <!-- context de projet-->
@@ -154,10 +181,12 @@
             <span class="c-date">2025</span>
           </label>
           <div class="detail">
-            <div class="images">
+            <div class="bandeau">
+              <div class="images">
               <img src="img/X.jpg" >
               <img src="img/X.jpg" >
               <img src="img/X.jpg" >
+            </div>
             </div>
             <div class="texte">
               <p>X</p> <!-- context de projet-->
@@ -191,10 +220,12 @@
             <span class="c-date">2026</span>
           </label>
           <div class="detail">
-            <div class="images">
+            <div class="bandeau">
+              <div class="images">
               <img src="img/X.jpg" >
               <img src="img/X.jpg" >
               <img src="img/X.jpg" >
+            </div>
             </div>
             <div class="texte">
               <p>X</p> <!-- context de projet-->
@@ -230,11 +261,7 @@
             <span class="c-date">2024</span>
           </label>
           <div class="detail">
-            <div class="images">
-              <img src="img/X.jpg" >
-              <img src="img/X.jpg" >
-              <img src="img/X.jpg" >
-            </div>
+            
             <div class="texte">
               <p>X</p> <!-- context de projet-->
               <div class="texte">
@@ -252,7 +279,24 @@
            
             </div>
        
-            
+            <div class="bandeau">
+              <div class="images">
+              <img src="img/d_s/d_s1.jpg" >
+              <img src="img/d_s/d_s2.jpg" >
+              <img src="img/d_s/d_s13.png" >
+              <img src="img/d_s/d_s2.png" >
+              <img src="img/d_s/d_s12.png" >
+              <img src="img/d_s/d_s8.jpg" >
+              <img src="img/d_s/d_s4.png" >
+              <img src="img/d_s/d_s14.png" >
+              <img src="img/d_s/d_s11.png" >
+              <img src="img/d_s/d_s7.png" >
+              <img src="img/d_s/d_s10.png" >
+              <img src="img/d_s/d_s9.png" >
+              <img src="img/d_s/d_s15.png" >
+            </div>
+            </div>
+
           </div>
         </div>
      
@@ -262,10 +306,9 @@
       
       </div>
     </div>
-    <!-- info -->
-    <input class="case" type="checkbox" id="menu-infos">
-    <label class="menu-bouton" for="menu-infos">Infos</label>
-    <div class="menu-contenu">
+    
+    <!-- Contenu de INFOS -->
+    <div class="menu-contenu contenu-infos">
 
       <div class="rangee">
         <div class="colonne">
@@ -291,14 +334,14 @@
         </div>
       </div>
 
-    </div>
+    </div> 
     
 
    
     <div class="carrousel">
       <!-- mettre à jour les img -->
-      <img style="animation-delay: 0s"  src="img/E_1.jpg">
-      <img style="animation-delay: 4s"  src="img/O_1.jpg">
+      <img style="animation-delay: 0s"  src="img/a_ttn/a_1_3.png">
+      <img style="animation-delay: 4s"  src="img/o_d/o_d1.jpg">
       <img style="animation-delay: 8s"  src="img/A_1.jpg">
       <img style="animation-delay: 12s" src="img/T_2_1.jpg">
       <img style="animation-delay: 16s" src="img/E_2.jpg">

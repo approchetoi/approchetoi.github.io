@@ -1,10 +1,15 @@
 @font-face {
-  font-family: 'Basteleur Reg';
-  src: url(fonts/Basteleur-Moonlight.otf);
+  font-family: 'OfficeCodeProd- Reg';
+  src: url(fonts/officecodeprod-regular-webfont.woff);
 }
 @font-face {
-  font-family: 'Basteleur Bold';
-  src: url(fonts/Basteleur-Bold.otf);
+  font-family: 'OfficeCodeProd- Bold';
+  src: url(fonts/officecodepro-bold-webfont.woff);
+}
+
+@font-face {
+  font-family: 'OfficeCodeProd- itl';
+  src: url(fonts/OfficeCodeProD-RegularItalic-webfont.woff);
 }
 
 * {
@@ -19,13 +24,13 @@ body {
   flex-direction: column;    
   background-color: white;
   color: black;
-  font-family: 'Basteleur Reg';
+  font-family: 'OfficeCodeProd- Reg';
   font-size: 14px;
   line-height: 1.3;
 }
 
 strong{
-  font-family: 'Basteleur Bold';
+  font-family: 'OfficeCodeProd- Bold';
 }
 
 p {
@@ -39,7 +44,7 @@ a {
 }
 
 a:hover {
-  font-family: 'Basteleur Bold';
+  font-family: 'OfficeCodeProd- itl';
 }
 
 /* style page*/
@@ -82,11 +87,11 @@ main {
 }
 
 .nom {
-  font-family:'Basteleur Bold';
+  font-family:'OfficeCodeProd- Bold';
 }
 
 .actuel {
-  font-family:'Basteleur Bold';
+  font-family:'OfficeCodeProd- Bold';
 }
 
 
@@ -104,11 +109,10 @@ label {
 
 .menu-bouton {
   padding: 8px 12px;
-  border-bottom: 1px solid black;
 }
 
 .menu-bouton:hover {
-  font-family: 'Basteleur Bold';
+  font-family: 'OfficeCodeProd- Bold';
   
 }
 
@@ -117,16 +121,23 @@ label {
   content: "△ ";
 }
 
-.case:checked + .menu-bouton::before {
+#menu-projets:checked ~ .menus .b-projets::before,
+#menu-infos:checked ~ .menus .b-infos::before {
   content: "▲ ";
 }
 
-/* Le contenu du menu : caché, puis affiché quand la case est cochée */
+
 .menu-contenu {
   display: none;
 }
 
-.case:checked + .menu-bouton + .menu-contenu {
+/* Chaque menu a sa propre case : les deux peuvent être ouverts en même temps.
+   Le signe ~ veut dire : "un élément qui vient plus loin, au même niveau". */
+#menu-projets:checked ~ .contenu-projets {
+  display: block;
+}
+
+#menu-infos:checked ~ .contenu-infos {
   display: block;
 }
 
@@ -154,12 +165,12 @@ label {
 }
 
 .colonnes {
-  font-family:'Basteleur Bold';
+  font-family:'OfficeCodeProd- Bold';
 }
 
 
 .filtres label:hover {
-    font-family: 'Basteleur Bold';
+    font-family: 'OfficeCodeProd- Bold';
 
 }
 
@@ -173,7 +184,7 @@ label {
 #f-edition:checked ~ .filtres .b-edition::before,
 #f-affiche:checked ~ .filtres .b-affiche::before,
 #f-objet:checked ~ .filtres .b-objet::before,
-#f-collaboration:checked ~ .filtres .b-collaboration::before {
+#f-identite:checked ~ .filtres .b-identite::before {
   content: "▲ ";
 }
 
@@ -194,14 +205,24 @@ label {
   display: none;
 }
 
+#f-identite:checked ~ .liste .projet:not(.identite) {
+  display: none;
+}
+
+
+
+
+
 
 
 .projet-bouton:hover {
-  font-family: 'Basteleur Bold';
+  font-family: 'OfficeCodeProd- itl';
+  text-decoration: underline 1px solid black;
+  text-underline-offset: 2px;
 }
 
 .case:checked + .projet-bouton {
-  font-family: 'Basteleur Bold';
+  font-family: 'OfficeCodeProd- itl';
 
 }
 
@@ -212,7 +233,7 @@ label {
 }
 
 .case:checked + .projet-bouton + .detail {
-  display: block;
+  display: flex;
 }
 
 .texte {
@@ -224,13 +245,15 @@ label {
 .plus-bouton {
   display: inline-block;
   padding: 0 6px;
-  font-family: 'Basteleur Bold';
-  font-size: 50px;
+  font-family: 'OfficeCodeProd- Bold';
+  font-size: 30px;
+  margin-left: 50px;
 }
 
 .plus-contenu {
   display: none;
-  margin: 8px 0 0 0;
+  margin: 2px 0 0 50px;
+
 }
 
 .case:checked + .plus-bouton + .plus-contenu {
@@ -248,25 +271,108 @@ label {
 }
 
 
+/* GRILLE DES IMAGES */
+
+
+
+
 .images {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  /*background-color: black;*/
-  border-top: 1px solid black;
+  grid-template-columns: repeat(auto-fill, minmax(400px,1fr));
+  gap: 20px;
+  padding: 16px;
 }
+
+
+
+
+/* IMAGES */
 
 .images img {
   display: block;
   width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  
+
+
+
 }
 
-.petite img{
-  grid-column: span 1;
+/* VIDÉO : même réglage que les images */
+
+.images video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
 }
 
-.grande img{
-  grid-column: span 2;
+/* UN ÉLÉMENT SUR TOUTE LA LARGEUR DU BANDEAU
+   (la classe se met sur la <div> qui entoure l'image) */
+
+.grande {
+  grid-column: 1 / -1;
+}
+
+/* TABLETTE */
+
+@media screen and (max-width: 900px) {
+  .images {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* TELEPHONE */
+
+@media screen and (max-width: 600px) {
+  .images {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* PROJET OUVERT : le texte à gauche, le bandeau d'images à droite
+   ("order" fixe la place de chaque bloc, peu importe leur ordre dans le HTML) */
+
+.detail > .texte {
+  order: 1;
+  width: 25%;
+  max-width: none;
+}
+
+.bandeau {
+  order: 2;
+  width: 75%;
+  height: 50vh;              /* hauteur du bandeau */
+  overflow-y: auto;          /* le bandeau défile verticalement */
+ 
+}
+
+/* Dans le bandeau, la grille garde sa hauteur naturelle : c'est le bandeau qui défile */
+.bandeau .images {
+  border-top: none;
+}
+
+/* TABLETTE ET TÉLÉPHONE : le texte, puis les images en dessous, sans cadre qui défile */
+
+@media screen and (max-width: 900px) {
+  .detail {
+    flex-direction: column;
+  }
+
+  .detail > .texte,
+  .bandeau {
+    width: 100%;
+  }
+
+  .bandeau {
+    height: auto;
+    overflow-y: visible;
+    border-left: none;
+    
+  }
 }
 
 /* info */
